@@ -145,6 +145,13 @@ _backup/                  舊 index.html / CNAME 備份，已 gitignore，勿刪
 
 ## 8. Work Log（按時間倒序，新紀錄加在最上面）
 
+### 2026-11-30 — 首頁與部落格列表加「你家這一帶」區域頁入口（作業人：AI 助手，SEO 排程每日改善）
+- 動機：北投區域頁（11/24 上線）11/30 網址審查從「Google 不認識」變成「已找到-尚未建立索引」；兩個區域頁原本只靠文章內連結與 sitemap，首頁（已索引，11/14 檢索）與 /blog/（已索引）都沒有入口
+- 變更：`src/pages/index.astro`「最新分享」區 Notes 按鈕下加一行連到 `/area/taipei-zhongshan/`、`/area/taipei-beitou/`（＋`.area-links` 樣式）；`src/pages/blog/index.astro` 文章列表下加「你家這一帶」小節，連同樣兩頁；文案只描述頁面內容（新建執照、都更核定、人口老化，政府開放資料），沒有新增數字
+- 驗證：`npm run build` 通過；上線後開網址確認
+- 影響：SEO（內部連結）；合規無；LINE 選單錨點 `#services` 未動
+- 後續待辦：預期 1～3 週內北投頁被檢索／索引，2026-12-21 用 index_inspect 驗收（改前：北投「已找到-未索引」、0 曝光；中山 11/21–11/27 0 曝光）
+
 ### 2026-11-26 — 中山區、北投區兩個區域頁互相加連結（作業人：AI 助手，SEO 排程每日改善）
 - 動機：北投區域頁（11/24 上線）GSC 網址審查仍「Google 不認識」；中山區域頁已有曝光，但兩頁之間沒有互連，北投只靠危老 2027 文一個入口
 - 變更：`src/data/area/taipei-zhongshan.html` #ted 段末加一句連到 `/area/taipei-beitou/`；`src/data/area/taipei-beitou.html` #ted 段末加一句連到 `/area/taipei-zhongshan/`；數字與內文未改

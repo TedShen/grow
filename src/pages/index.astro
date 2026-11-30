@@ -105,6 +105,7 @@ const fmt = (d: Date) =>
         ))}
       </div>
       <p style="margin-top:24px;"><a class="btn btn-ghost" href="/notes/">Notes・個人學習紀錄 →</a></p>
+      <p class="area-links">你家這一帶（新建執照、都更核定與人口老化，整理自政府開放資料）：<a href="/area/taipei-zhongshan/">臺北市中山區</a>・<a href="/area/taipei-beitou/">臺北市北投區</a></p>
     </div>
   </section>
 
@@ -166,6 +167,8 @@ const fmt = (d: Date) =>
   .tint { background: var(--surface); }
   .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
   .more-link { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .area-links { margin-top: 16px; color: var(--muted); font-size: .95rem; }
+  .area-links a { color: var(--brand); font-weight: 700; }
   .post-card { background: var(--bg); border: 1px solid var(--border); border-top: 4px solid #c9a24f; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text); transition: transform .15s ease; }
   .post-card:hover { transform: translateY(-2px); }
   .post-card .date { color: var(--muted); font-size: .85rem; }
