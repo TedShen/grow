@@ -15,6 +15,19 @@ const { title, description, pubDate, updatedDate, category, tags, cover } = post
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// 延伸閱讀：同分類 +1、每個相同標籤 +1，取分數最高的 3 篇（同分取較新），讓新文自動被舊文連到
+const related = (await getCollection('blog'))
+  .filter((p) => !p.data.draft && p.id !== post.id)
+  .map((p) => ({
+    p,
+    score: (p.data.category === category ? 1 : 0) + p.data.tags.filter((t) => tags.includes(t)).length,
+  }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((x) => x.p);
+const showArea = category === '資產活化';
 ---
 
 <Base
@@ -39,6 +52,20 @@ const fmt = (d: Date) =>
     <div style="margin-top:32px;">
       <Content />
     </div>
+
+    {related.length > 0 && (
+      <section class="related" style="margin-top:48px;">
+        <h2>延伸閱讀</h2>
+        <ul>
+          {related.map((r) => (
+            <li><a href={`/blog/${r.id}/`}>{r.data.title}</a></li>
+          ))}
+        </ul>
+        {showArea && (
+          <p>你家這一帶：各區新建執照、都更核定與人口老化，整理自政府開放資料——<a href="/area/taipei-zhongshan/">臺北市中山區</a>、<a href="/area/taipei-beitou/">臺北市北投區</a></p>
+        )}
+      </section>
+    )}
 
     <p style="margin-top:40px;"><a class="back-link" href="/blog/">← 回部落格列表</a></p>
   </article>
