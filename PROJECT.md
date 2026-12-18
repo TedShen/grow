@@ -145,6 +145,13 @@ _backup/                  舊 index.html / CNAME 備份，已 gitignore，勿刪
 
 ## 8. Work Log（按時間倒序，新紀錄加在最上面）
 
+### 2026-12-18 — Notes〈保單健檢〉title／description 對準查詢「保單健檢」（作業人：AI 助手，SEO 排程每日改善）
+- 動機：GSC 11/19–12/16（28 天）查詢「保單健檢」11 曝光、8.6 名、0 點擊，是 grow 曝光第二多的查詢；原 title「保單健檢：我最近學到的觀念」沒有說出內容
+- 變更：`src/content/notes/insurance-learning-note.md` frontmatter title 改「保單健檢先看什麼？我重新釐清的 3 個基本觀念（個人學習筆記）」，description 改列出內文既有的 3 個觀念；內文、URL、pubDate 不變；仍是個人學習筆記，不提商品、不放保費、不招攬，不連 protect
+- 驗證：`npm run build` 通過；上線後開網址確認
+- 影響：SEO（title／description）；合規：維持非招攬筆記定位；LINE 選單無
+- 後續待辦：改 title 1～3 週看 CTR，2027-01-08 用 GSC 比較改前 11/28–12/17 與改後同天數的曝光、CTR、排名（曝光 < 20 就延 2 週）；3 週內不再改這兩處
+
 ### 2026-12-16 — 〈危老條例 2027 到期〉title／description 改回 11/11 以前的版本（作業人：AI 助手，SEO 排程每日改善）
 - 動機：11/11 改 title／description（c6b56ad）的驗收結果無效——改前 10/10–11/11 vs 改後 11/12–12/14（各 33 天）：43 曝光 1 點擊 2.3% 5.7 名 → 29 曝光 0 點擊 9.3 名
 - 變更：`src/content/blog/urban-renewal-2027-deadline.md` frontmatter title、description 換回 c6b56ad 之前的原文（git 取回，一字未改）；內文、URL 不變
